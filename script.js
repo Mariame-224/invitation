@@ -1,7 +1,7 @@
 // ------------------------------------------------------------------
 // CONFIGURATION (Votre numéro WhatsApp)
 // ------------------------------------------------------------------
-const MON_NUMERO_WHATSAPP = "VOTRE_NUMERO_ICI"; // Ex: 33612345678 (sans le +)
+const MON_NUMERO_WHATSAPP = "393513418945"; // mon numéro WhatsApp au format international (sans le '+', ex: 33600000000)
 
 const btnNo = document.getElementById('btn-no');
 const btnYes = document.getElementById('btn-yes');
@@ -136,15 +136,32 @@ function nextStep(stepNumber) {
 
 function submitForm(event) {
   event.preventDefault();
-  
-  const activity = document.querySelector('input[name="activity"]:checked').value;
-  const date = document.getElementById('date').value;
-  const time = document.getElementById('time').value;
 
-  const text = `Coucou ! C'est confirmé pour notre rendez-vous 😉%0A%0A📍 *Activité :* ${activity}%0A📅 *Date :* ${date}%0A⏰ *Heure :* ${time}%0A%0AÀ très vite !`;
-  
-  const whatsappUrl = `https://wa.me/${MON_NUMERO_WHATSAPP}?text=${text}`;
-  document.getElementById('whatsapp-link').href = whatsappUrl;
+// 1. Récupération des valeurs saisies à l'étape 2
+  const dateInput = document.getElementById('date').value;
+  const timeInput = document.getElementById('time').value;
 
-  nextStep(3);
+  // Formate la date au format JJ/MM/AAAA si elle existe
+  let dateFormatee = dateInput;
+  if (dateInput) {
+    const [annee, mois, jour] = dateInput.split('-');
+    dateFormatee = `${jour}/${mois}/${annee}`;
+  }
+
+  // 2. Numéro WhatsApp (format international sans le '+', ex: 33600000000)
+  const numeroTelephone = "393513418945"; // Remplacez par votre numéro WhatsApp au format international
+
+  // 3. Construction du message WhatsApp
+  let message = `✨ *Rendez-vous confirmé !* ✨\n\n`;
+  message += `📅 *Date :* ${dateFormatee || "Non précisée"}\n`;
+  message += `⏰ *Heure :* ${timeInput || "Non précisée"}\n\n`;
+  message += `À très vite ! 😉`;
+
+  // 4. Envoi vers WhatsApp
+  const urlWhatsApp = `https://wa.me/${numeroTelephone}?text=${encodeURIComponent(message)}`;
+  window.open(urlWhatsApp, '_blank');
+
+// Masquer le formulaire (étape 2) et afficher la confirmation finale (étape 3)
+document.getElementById('step-2').classList.remove('active');
+document.getElementById('step-3').classList.add('active');
 }
