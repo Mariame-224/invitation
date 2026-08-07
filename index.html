@@ -37,19 +37,19 @@
             <span>Restaurant🍷</span>
           </label>
           <label class="option-card">
-            <input type="radio" name="activity" value="Une séance au cinéma">
+            <input type="radio" name="activity" value="Une séance au cinéma" required>
             <span>Cinéma 🍿</span>
           </label>
           <label class="option-card">
-            <input type="radio" name="activity" value="Une simple promenade">
+            <input type="radio" name="activity" value="Une simple promenade" required>
             <span>Une promenade tranquille 🌙</span>
           </label>
           <label class="option-card">
-            <input type="radio" name="activity" value="Une soirée jeux de société">
+            <input type="radio" name="activity" value="Une soirée jeux de société" required>
             <span>Soirée jeux de société 🎲</span>
           </label> 
         <label class="option-card">
-            <input type="radio" name="activity" value="fast-food">
+            <input type="radio" name="activity" value="fast-food" required>
             <span>Fast-food 🍔</span>
           </label>
         </div>
@@ -64,12 +64,12 @@
           <input type="time" id="time" required>
         </div>
 
-        <button type="submit" class="btn-submit"="terminerEtEnvoyer">Terminer</button>
+        <button type="submit" class="btn-submit">Terminer</button>
       </form>
     </div>
 
     <!-- ÉTAPE 3 : Message final & confirmation -->
-    <div id="step-3" class="step" style="display: none;">
+    <div id="step-3" class="step">
       <h2>ET c'est bonnnnnn! 😉</h2>
       <p>Merciiii d'avoir acceptéeee.</p>
       
@@ -77,6 +77,7 @@
         "Prépare-toi bien, parce que je ne compte pas te laisser filer de sitôt une fois sur place... 😏🔥"
       </div>
     </div>
+  </div>
 
   <!-- Modale d'erreur personnalisée -->
   <div id="error-modal-overlay" class="modal-overlay">

@@ -137,7 +137,8 @@ function nextStep(stepNumber) {
 function submitForm(event) {
   event.preventDefault();
 
-// 1. Récupération des valeurs saisies à l'étape 2
+// 1. Récupération des valeurs saisies à l'étape 2const activityInput = document.querySelector('input[name="activity"]:checked');
+  const activity = document.querySelector('input[name="activity"]:checked').value;
   const dateInput = document.getElementById('date').value;
   const timeInput = document.getElementById('time').value;
 
@@ -153,13 +154,15 @@ function submitForm(event) {
 
   // 3. Construction du message WhatsApp
   let message = `✨ *Rendez-vous confirmé !* ✨\n\n`;
+  message += `📍 *Activité :* ${activity}\n`;
   message += `📅 *Date :* ${dateFormatee || "Non précisée"}\n`;
   message += `⏰ *Heure :* ${timeInput || "Non précisée"}\n\n`;
   message += `À très vite ! 😉`;
 
   // 4. Envoi vers WhatsApp
-  const urlWhatsApp = `https://wa.me/${numeroTelephone}?text=${encodeURIComponent(message)}`;
-  window.open(urlWhatsApp, '_blank');
+  setTimeout(() => {
+  const urlWhatsApp = `https://wa.me/${393513418945}?text=${encodeURIComponent(message)}`;
+  window.location.href = urlWhatsApp;}, 2500); // Délai de 500ms pour laisser le temps à l'animation de se terminer
 
 // Masquer le formulaire (étape 2) et afficher la confirmation finale (étape 3)
 document.getElementById('step-2').classList.remove('active');
